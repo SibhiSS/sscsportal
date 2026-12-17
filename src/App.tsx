@@ -6,6 +6,8 @@ import Team from '@/pages/Team';
 import Leaderboard from '@/pages/Leaderboard';
 import MemberCalendar from '@/pages/Calendar';
 import Proposals from '@/pages/Proposals';
+import Contact from '@/pages/Contact';
+import Go, { REDIRECTS } from '@/pages/Go';
 import NotFound from '@/pages/NotFound';
 
 import Me from '@/pages/Me';
@@ -73,13 +75,16 @@ function ReturnAfterLogin() {
   return null;
 }
 
+/** Short links (/instagram, /hacknorth…) forward at once, with no intro. */
+const isShortLink = (path: string) => path.replace(/^\/+|\/+$/g, '').toLowerCase() in REDIRECTS;
+
 const returningToAdmin = () => {
   try { return isAdminPath(sessionStorage.getItem(AFTER_LOGIN_KEY) ?? ''); } catch { return false; }
 };
 
 function App() {
   // The intro animation is for visitors, not for admins opening the panel (or coming back to it from Google).
-  const [showPreloader, setShowPreloader] = useState(() => !isAdminPath(window.location.pathname) && !returningToAdmin());
+  const [showPreloader, setShowPreloader] = useState(() => !isAdminPath(window.location.pathname) && !returningToAdmin() && !isShortLink(window.location.pathname));
 
   return (
     <AppErrorBoundary>
@@ -109,6 +114,8 @@ function App() {
                 <Route path="/leaderboard" element={<Leaderboard />} />
                 <Route path="/calendar" element={<MemberCalendar />} />
                 <Route path="/proposals" element={<Proposals />} />
+                <Route path="/contact" element={<Contact />} />
+                {Object.keys(REDIRECTS).map(k => <Route key={k} path={`/${k}`} element={<Go />} />)}
 
                 <Route path="/me" element={<Me />} />
                 <Route path="/admin" element={<AdminLayout />}>

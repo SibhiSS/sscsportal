@@ -69,6 +69,7 @@ const Navigation = () => {
     { name: 'Events', href: '#events' },
     { name: 'Calendar', href: '/calendar' },
     { name: 'Propose', href: '/proposals' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   const handleNavClick = (href: string) => {
